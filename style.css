@@ -129,6 +129,7 @@ input {
 
 /* Search form */
 .search-form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -189,7 +190,11 @@ input {
   outline-offset: 2px;
 }
 
+/* Floats below the input, so showing it never moves anything else */
 .search-message {
+  position: absolute;
+  top: 100%;
+  left: 0;
   padding-left: var(--space-sm);
   color: var(--color-error);
   font-size: 0.85rem;
@@ -504,5 +509,6 @@ input {
 
   .search-form {
     width: 100%;
+    margin-bottom: 1.4rem; /* room for the floating message above the toggle */
   }
 }
