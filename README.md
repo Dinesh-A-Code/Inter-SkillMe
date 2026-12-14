@@ -27,3 +27,4 @@ Open `index.html` in any browser. No build step is needed.
 2. Render weather from JavaScript data and add a °C/°F toggle
 3. Live data from the Open-Meteo API
 4. Saved cities, responsive polish and deploy
+# Inter-SkillMe
