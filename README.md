@@ -1,7 +1,15 @@
 # WeatherNow: City Weather Dashboard
 
-A weather dashboard built with plain HTML, CSS and (later) JavaScript.
-This is **Week 1**: the static layout, filled with sample data.
+A weather dashboard built with plain HTML, CSS and JavaScript.
+**Week 2**: the page is now rendered from JavaScript data, with a °C/°F toggle.
+
+## Features (Week 2)
+
+- Current weather and all 7 forecast cards are rendered by JavaScript from a `sampleWeather` object (edit it in `script.js` and refresh)
+- °C/°F toggle: temperatures are stored in Celsius and converted only when rendering
+- Search form: typing a city updates the city name on the card; an empty search shows a message
+- Page background changes with the current condition (sunny, cloudy, rainy)
+- City text is escaped before rendering, so typed HTML is never executed
 
 ## Features (Week 1)
 
@@ -23,8 +31,8 @@ Open `index.html` in any browser. No build step is needed.
 
 ## Roadmap
 
-1. Static layout with HTML & CSS (this week)
-2. Render weather from JavaScript data and add a °C/°F toggle
+1. Static layout with HTML & CSS (done)
+2. Render weather from JavaScript data and add a °C/°F toggle (this week)
 3. Live data from the Open-Meteo API
 4. Saved cities, responsive polish and deploy
 
@@ -35,3 +43,11 @@ Open `index.html` in any browser. No build step is needed.
 - [x] All 7 forecast cards share the `.forecast-card` class
 - [x] No inline styles in the HTML
 - [x] Stretch goal: forecast row scrolls horizontally on small screens
+
+## Week 2 checklist
+
+- [x] Changing `sampleWeather` changes the page after a refresh
+- [x] Forecast cards are created by JavaScript, not written in HTML
+- [x] The unit toggle converts every temperature on the page
+- [x] An empty search shows a message
+- [x] Stretch goal: background colour follows the current condition
