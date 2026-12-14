@@ -19,7 +19,11 @@
   --font: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --curve-top: 5.6rem;
-  --curve-height: 5.5rem;
+  --curve-height: 6.5rem;
+}
+
+html {
+  font-size: clamp(15px, min(1.05vw, 1.85vh), 21px); /* everything is in rem, so the UI grows with the screen but still fits its height */
 }
 
 *,
@@ -29,13 +33,38 @@
 }
 
 body {
+  display: flex;
+  align-items: center; /* centers the card vertically */
+  justify-content: center;
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(160deg, #9b9da6, #6c6f79);
   color: var(--color-text);
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.5;
+  /* default / cloudy: stormy slate with a warm glow low on the right */
+  background:
+    radial-gradient(ellipse at 78% 88%, rgba(226, 140, 72, 0.5), transparent 45%),
+    radial-gradient(ellipse at 25% 15%, rgba(130, 142, 165, 0.28), transparent 55%),
+    linear-gradient(160deg, #2c313b, #13161c);
+  background-attachment: fixed;
+}
+
+/* Stretch goal: the whole page backdrop follows the current condition */
+body.theme-sunny {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(255, 196, 96, 0.55), transparent 45%),
+    radial-gradient(ellipse at 70% 95%, rgba(255, 120, 70, 0.4), transparent 50%),
+    linear-gradient(160deg, #4b3b52, #1c1a2a);
+  background-attachment: fixed;
+}
+
+body.theme-rainy {
+  background:
+    radial-gradient(ellipse at 75% 90%, rgba(80, 140, 205, 0.4), transparent 50%),
+    radial-gradient(ellipse at 20% 10%, rgba(90, 110, 140, 0.3), transparent 55%),
+    linear-gradient(160deg, #1f2a37, #0b0f14);
+  background-attachment: fixed;
 }
 
 p,
@@ -55,40 +84,25 @@ input {
   font: inherit;
 }
 
-/* Layout: one big rounded "stage" whose backdrop follows the weather */
+/* Layout: one big, centered glass "stage" floating on the same backdrop */
 .app {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: var(--space-md);
+  width: 100%;
+  max-width: 78rem;
+  padding: 2rem var(--space-md);
 }
 
 .stage {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-  padding: var(--space-lg);
-  border-radius: 28px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-  /* default / cloudy: stormy slate with a warm glow low on the right */
-  background:
-    radial-gradient(ellipse at 78% 88%, rgba(226, 140, 72, 0.5), transparent 45%),
-    radial-gradient(ellipse at 25% 15%, rgba(130, 142, 165, 0.28), transparent 55%),
-    linear-gradient(160deg, #2c313b, #13161c);
-}
-
-/* Stretch goal: backdrop changes with the current condition */
-body.theme-sunny .stage {
-  background:
-    radial-gradient(ellipse at 82% 18%, rgba(255, 196, 96, 0.55), transparent 45%),
-    radial-gradient(ellipse at 70% 95%, rgba(255, 120, 70, 0.4), transparent 50%),
-    linear-gradient(160deg, #4b3b52, #1c1a2a);
-}
-
-body.theme-rainy .stage {
-  background:
-    radial-gradient(ellipse at 75% 90%, rgba(80, 140, 205, 0.4), transparent 50%),
-    radial-gradient(ellipse at 20% 10%, rgba(90, 110, 140, 0.3), transparent 55%),
-    linear-gradient(160deg, #1f2a37, #0b0f14);
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: min(46rem, calc(100vh - 4rem));
+  padding: 2.5rem;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 32px;
+  background: rgba(8, 10, 14, 0.38);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
 }
 
 /* Top bar */
@@ -246,7 +260,7 @@ body.theme-rainy .stage {
 }
 
 .current-temp {
-  font-size: clamp(5rem, 14vw, 8rem);
+  font-size: clamp(5rem, 14vw, 9rem);
   font-weight: 200;
   line-height: 1;
 }
@@ -276,7 +290,7 @@ body.theme-rainy .stage {
   align-items: center;
   gap: var(--space-sm);
   color: var(--color-muted);
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(2rem, 5vw, 3.75rem);
   font-weight: 300;
   line-height: 1.1;
 }
@@ -315,7 +329,7 @@ body.theme-rainy .stage {
 /* Recently searched */
 .recent {
   display: flex;
-  flex: 0 1 340px;
+  flex: 0 1 25rem;
   flex-direction: column;
   gap: var(--space-sm);
 }
@@ -329,7 +343,7 @@ body.theme-rainy .stage {
 
 .recent-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-sm);
 }
 
@@ -483,6 +497,7 @@ body.theme-rainy .stage {
   }
 
   .stage {
+    min-height: 0;
     padding: var(--space-md);
     border-radius: 22px;
   }
