@@ -1,0 +1,246 @@
+/* WeatherNow: Week 1 static layout */
+
+:root {
+  --color-bg: #e8f1f8;
+  --color-surface: #ffffff;
+  --color-primary: #3b82c4;
+  --color-primary-dark: #2c6aa6;
+  --color-text: #1f2d3d;
+  --color-muted: #5f7285;
+  --color-border: #d3e1ee;
+  --color-hot: #d9622b;
+  --color-cold: #3b82c4;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+
+  --radius: 16px;
+  --shadow: 0 4px 14px rgba(31, 45, 61, 0.08);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg), #f6fafd);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+p,
+h1,
+h2,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.app-title {
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 480px;
+}
+
+.search-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.search-row {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  box-shadow: var(--shadow);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.search-button {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.search-button:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+/* Current weather card */
+.current-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #4a90d0, #6db3e8);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.current-city {
+  font-size: 1.75rem;
+}
+
+.current-date {
+  opacity: 0.9;
+}
+
+.current-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.current-icon {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.current-temp {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.current-condition {
+  font-size: 1.25rem;
+}
+
+.current-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.detail-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.detail-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Forecast */
+.section-title {
+  margin-bottom: var(--space-sm);
+  font-size: 1.25rem;
+  color: var(--color-primary-dark);
+}
+
+.forecast-list {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0 var(--space-md);
+  overflow-x: auto; /* stretch goal: scroll sideways on small screens */
+}
+
+.forecast-card {
+  display: flex;
+  flex: 1 0 96px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: var(--space-md) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.forecast-day {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.forecast-icon {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.forecast-max {
+  font-weight: 700;
+  color: var(--color-hot);
+}
+
+.forecast-min {
+  color: var(--color-cold);
+}
