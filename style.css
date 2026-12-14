@@ -1,4 +1,4 @@
-/* WeatherNow: Week 1 static layout */
+/* WeatherNow: layout and styles */
 
 :root {
   --color-bg: #e8f1f8;
@@ -243,4 +243,56 @@ ul {
 
 .forecast-min {
   color: var(--color-cold);
+}
+
+/* ---- Week 2: dynamic UI ---- */
+
+.search-message {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.search-message[hidden] {
+  display: none;
+}
+
+.unit-toggle {
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unit-toggle:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.unit-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+/* Stretch goal: background follows the current condition */
+body {
+  transition: background 0.4s ease;
+}
+
+body.theme-sunny {
+  background: linear-gradient(180deg, #fde9b8, #fff7e2);
+}
+
+body.theme-cloudy {
+  background: linear-gradient(180deg, #d5dde5, #eef2f6);
+}
+
+body.theme-rainy {
+  background: linear-gradient(180deg, #b7c6d6, #dce5ee);
 }

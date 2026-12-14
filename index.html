@@ -11,83 +11,25 @@
     <header class="app-header">
       <h1 class="app-title">🌤️ WeatherNow</h1>
 
-      <form class="search-form" role="search">
+      <form class="search-form" role="search" novalidate>
         <label class="search-label" for="city-input">Search for a city</label>
         <div class="search-row">
           <input class="search-input" id="city-input" name="city" type="text" placeholder="e.g. Pune" autocomplete="off">
           <button class="search-button" type="submit">Search</button>
         </div>
+        <p class="search-message" id="search-message" role="alert" hidden></p>
       </form>
+
+      <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">Switch to °F</button>
     </header>
 
-    <section class="current-card" aria-labelledby="current-city">
-      <h2 class="current-city" id="current-city">Pune, India</h2>
-      <p class="current-date">Saturday, 12 December</p>
-
-      <div class="current-main">
-        <span class="current-icon" role="img" aria-label="Partly cloudy">⛅</span>
-        <p class="current-temp">28°C</p>
-      </div>
-      <p class="current-condition">Partly cloudy</p>
-
-      <ul class="current-details">
-        <li class="detail">
-          <span class="detail-label">💨 Wind</span>
-          <span class="detail-value current-wind">12 km/h</span>
-        </li>
-        <li class="detail">
-          <span class="detail-label">💧 Humidity</span>
-          <span class="detail-value current-humidity">64%</span>
-        </li>
-      </ul>
-    </section>
+    <!-- Filled by renderCurrent() in script.js -->
+    <section class="current-card" id="current-card" aria-labelledby="current-city"></section>
 
     <section class="forecast" aria-labelledby="forecast-title">
       <h2 class="section-title" id="forecast-title">7-Day Forecast</h2>
-      <ul class="forecast-list">
-        <li class="forecast-card">
-          <p class="forecast-day">Sat</p>
-          <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
-          <p class="forecast-max">29°</p>
-          <p class="forecast-min">18°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Sun</p>
-          <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
-          <p class="forecast-max">31°</p>
-          <p class="forecast-min">17°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Mon</p>
-          <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
-          <p class="forecast-max">32°</p>
-          <p class="forecast-min">19°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Tue</p>
-          <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
-          <p class="forecast-max">30°</p>
-          <p class="forecast-min">20°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Wed</p>
-          <span class="forecast-icon" role="img" aria-label="Rain">🌧️</span>
-          <p class="forecast-max">26°</p>
-          <p class="forecast-min">21°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Thu</p>
-          <span class="forecast-icon" role="img" aria-label="Rain">🌧️</span>
-          <p class="forecast-max">25°</p>
-          <p class="forecast-min">20°</p>
-        </li>
-        <li class="forecast-card">
-          <p class="forecast-day">Fri</p>
-          <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
-          <p class="forecast-max">28°</p>
-          <p class="forecast-min">19°</p>
-        </li>
-      </ul>
+      <!-- Cards are created by renderForecast() in script.js -->
+      <ul class="forecast-list" id="forecast-list"></ul>
     </section>
   </main>
   <script src="script.js"></script>
