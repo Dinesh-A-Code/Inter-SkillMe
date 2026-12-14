@@ -27,4 +27,11 @@ Open `index.html` in any browser. No build step is needed.
 2. Render weather from JavaScript data and add a °C/°F toggle
 3. Live data from the Open-Meteo API
 4. Saved cities, responsive polish and deploy
-# Inter-SkillMe
+
+## Week 1 checklist
+
+- [x] Search input has a visible label
+- [x] Current-weather card shows city, temperature and conditions
+- [x] All 7 forecast cards share the `.forecast-card` class
+- [x] No inline styles in the HTML
+- [x] Stretch goal: forecast row scrolls horizontally on small screens
