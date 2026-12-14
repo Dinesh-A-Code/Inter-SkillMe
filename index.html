@@ -4,33 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WeatherNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
-    <header class="app-header">
-      <h1 class="app-title">🌤️ WeatherNow</h1>
+    <div class="stage">
+      <header class="topbar">
+        <h1 class="app-title">🌤️ WeatherNow</h1>
 
-      <form class="search-form" role="search" novalidate>
-        <label class="search-label" for="city-input">Search for a city</label>
-        <div class="search-row">
-          <input class="search-input" id="city-input" name="city" type="text" placeholder="e.g. Pune" autocomplete="off">
-          <button class="search-button" type="submit">Search</button>
+        <div class="topbar-actions">
+          <form class="search-form" role="search" novalidate>
+            <label class="search-label" for="city-input">Search for a city</label>
+            <div class="search-row">
+              <input class="search-input" id="city-input" name="city" type="text" placeholder="e.g. Pune" autocomplete="off">
+              <button class="search-button" type="submit">Search</button>
+            </div>
+            <p class="search-message" id="search-message" role="alert" hidden></p>
+          </form>
+
+          <button class="unit-toggle" id="unit-toggle" type="button">
+            <span class="unit-option" data-unit="C">°C</span>
+            <span class="unit-option" data-unit="F">°F</span>
+          </button>
         </div>
-        <p class="search-message" id="search-message" role="alert" hidden></p>
-      </form>
+      </header>
 
-      <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">Switch to °F</button>
-    </header>
+      <div class="hero">
+        <!-- Filled by renderCurrent() in script.js -->
+        <section class="current-card" id="current-card" aria-labelledby="current-city"></section>
 
-    <!-- Filled by renderCurrent() in script.js -->
-    <section class="current-card" id="current-card" aria-labelledby="current-city"></section>
+        <aside class="recent" aria-labelledby="recent-title">
+          <h2 class="recent-title" id="recent-title">Recently searched</h2>
+          <!-- Filled by renderRecent() in script.js -->
+          <ul class="recent-list" id="recent-list"></ul>
+        </aside>
+      </div>
 
-    <section class="forecast" aria-labelledby="forecast-title">
-      <h2 class="section-title" id="forecast-title">7-Day Forecast</h2>
-      <!-- Cards are created by renderForecast() in script.js -->
-      <ul class="forecast-list" id="forecast-list"></ul>
-    </section>
+      <section class="forecast" aria-labelledby="forecast-title">
+        <h2 class="section-title" id="forecast-title">7-Day Forecast</h2>
+        <div class="forecast-scroll">
+          <div class="forecast-track">
+            <div class="forecast-curve-wrap" aria-hidden="true">
+              <svg class="forecast-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="forecast-path" id="forecast-path" d=""></path>
+              </svg>
+              <span class="forecast-dot" id="forecast-dot"></span>
+            </div>
+            <!-- Cards are created by renderForecast() in script.js -->
+            <ul class="forecast-list" id="forecast-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
   <script src="script.js"></script>
 </body>

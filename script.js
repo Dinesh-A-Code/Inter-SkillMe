@@ -21,6 +21,12 @@ const sampleWeather = {
   ],
 };
 
+// Sample "recently searched" cities. Real saved searches arrive in Week 4.
+const recentCities = [
+  { city: "Liverpool, UK", temp: 9, condition: "partly cloudy" },
+  { city: "Palermo, Italy", temp: 14, condition: "rain" },
+];
+
 let unit = "C"; // "C" or "F"
 let weather = sampleWeather;
 
@@ -30,6 +36,9 @@ const searchForm = document.querySelector(".search-form");
 const cityInput = document.querySelector("#city-input");
 const searchMessage = document.querySelector("#search-message");
 const unitToggle = document.querySelector("#unit-toggle");
+const recentList = document.querySelector("#recent-list");
+const forecastPath = document.querySelector("#forecast-path");
+const forecastDot = document.querySelector("#forecast-dot");
 
 // ---------- Helpers ----------
 
@@ -91,7 +100,8 @@ function applyTheme(condition) {
 // ---------- Rendering ----------
 
 function renderCurrent(data) {
-  const { current, city } = data;
+  const { current, city, daily } = data;
+  const today = daily[0];
   const dateText = parseDate(current.date).toLocaleDateString("en-IN", {
     weekday: "long",
     day: "numeric",
@@ -101,13 +111,22 @@ function renderCurrent(data) {
   const label = capitalise(current.condition);
 
   currentCard.innerHTML = `
-    <h2 class="current-city" id="current-city">${escapeHTML(city)}</h2>
-    <p class="current-date">${dateText}</p>
+    <p class="current-place">
+      <span aria-hidden="true">📍</span>
+      <span class="current-city" id="current-city">${escapeHTML(city)}</span>
+      <span class="current-date">${dateText}</span>
+    </p>
     <div class="current-main">
-      <span class="current-icon" role="img" aria-label="${label}">${emoji}</span>
-      <p class="current-temp">${formatTemp(current.temp)}${unit}</p>
+      <p class="current-temp">${formatTemp(current.temp)}</p>
+      <ul class="current-range">
+        <li class="range-pill"><span class="range-label">H</span> ${formatTemp(today.max)}</li>
+        <li class="range-pill"><span class="range-label">L</span> ${formatTemp(today.min)}</li>
+      </ul>
     </div>
-    <p class="current-condition">${label}</p>
+    <p class="current-condition">
+      <span class="current-icon" role="img" aria-label="${label}">${emoji}</span>
+      ${label}
+    </p>
     <ul class="current-details">
       <li class="detail">
         <span class="detail-label">💨 Wind</span>
@@ -122,13 +141,58 @@ function renderCurrent(data) {
   applyTheme(current.condition);
 }
 
+function renderRecent(cities) {
+  recentList.innerHTML = cities
+    .map(
+      (item) => `
+        <li>
+          <button class="recent-card" type="button" data-city="${escapeHTML(item.city)}">
+            <span class="recent-icon" aria-hidden="true">${getWeatherEmoji(item.condition)}</span>
+            <span class="recent-temp">${formatTemp(item.temp)}</span>
+            <span class="recent-city">${escapeHTML(item.city)}</span>
+            <span class="recent-condition">${capitalise(item.condition)}</span>
+          </button>
+        </li>
+      `
+    )
+    .join("");
+}
+
+// Draws a smooth wave through the daily max temperatures (SVG, 0-100 box).
+function renderCurve(days) {
+  const maxes = days.map((day) => day.max);
+  const hi = Math.max(...maxes);
+  const lo = Math.min(...maxes);
+  const range = hi - lo || 1;
+  const points = maxes.map((max, i) => ({
+    x: ((i + 0.5) / days.length) * 100,
+    y: 80 - ((max - lo) / range) * 60, // warmer days sit higher
+  }));
+
+  const first = points[0];
+  const last = points[points.length - 1];
+  let d = `M 0 ${first.y} L ${first.x} ${first.y}`;
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const next = points[i];
+    const mid = (prev.x + next.x) / 2;
+    d += ` C ${mid} ${prev.y}, ${mid} ${next.y}, ${next.x} ${next.y}`;
+  }
+  d += ` L 100 ${last.y}`;
+
+  forecastPath.setAttribute("d", d);
+  // The glowing dot marks today, the first day.
+  forecastDot.style.left = `${first.x}%`;
+  forecastDot.style.top = `${first.y}%`;
+}
+
 function renderForecast(days) {
   forecastList.innerHTML = days
-    .map((day) => {
+    .map((day, index) => {
       const dayName = parseDate(day.date).toLocaleDateString("en-IN", { weekday: "short" });
       const label = capitalise(day.condition);
       return `
-        <li class="forecast-card">
+        <li class="forecast-card${index === 0 ? " is-today" : ""}">
           <p class="forecast-day">${dayName}</p>
           <span class="forecast-icon" role="img" aria-label="${label}">${getWeatherEmoji(day.condition)}</span>
           <p class="forecast-max">${formatTemp(day.max)}</p>
@@ -137,12 +201,17 @@ function renderForecast(days) {
       `;
     })
     .join("");
+  renderCurve(days);
 }
 
 function render() {
   renderCurrent(weather);
   renderForecast(weather.daily);
-  unitToggle.textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
+  renderRecent(recentCities);
+  unitToggle.setAttribute("aria-label", `Temperature unit: ${unit === "C" ? "Celsius" : "Fahrenheit"}. Press to switch.`);
+  unitToggle.querySelectorAll(".unit-option").forEach((option) => {
+    option.classList.toggle("is-active", option.dataset.unit === unit);
+  });
 }
 
 // ---------- Events ----------
@@ -157,6 +226,14 @@ function showMessage(text) {
   searchMessage.hidden = false;
 }
 
+function showCity(city) {
+  searchMessage.hidden = true;
+  // For now only the name changes; real data arrives with the API in Week 3.
+  // The city is escaped in renderCurrent(), so typed text is never run as HTML.
+  weather = { ...weather, city: city };
+  render();
+}
+
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const city = cityInput.value.trim();
@@ -167,12 +244,13 @@ searchForm.addEventListener("submit", (event) => {
     return;
   }
 
-  searchMessage.hidden = true;
-  // For now only the name changes; real data arrives with the API in Week 3.
-  // The city is escaped in renderCurrent(), so typed text is never run as HTML.
-  weather = { ...weather, city: city };
-  render();
+  showCity(city);
   cityInput.value = "";
+});
+
+recentList.addEventListener("click", (event) => {
+  const card = event.target.closest(".recent-card");
+  if (card) showCity(card.dataset.city);
 });
 
 render();

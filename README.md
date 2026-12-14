@@ -8,7 +8,8 @@ A weather dashboard built with plain HTML, CSS and JavaScript.
 - Current weather and all 7 forecast cards are rendered by JavaScript from a `sampleWeather` object (edit it in `script.js` and refresh)
 - °C/°F toggle: temperatures are stored in Celsius and converted only when rendering
 - Search form: typing a city updates the city name on the card; an empty search shows a message
-- Page background changes with the current condition (sunny, cloudy, rainy)
+- Dark glass design inspired by a weather-UI reference: huge thin temperature, H/L pills, recently-searched cards and a temperature curve through the forecast
+- Backdrop changes with the current condition (sunny, cloudy, rainy)
 - City text is escaped before rendering, so typed HTML is never executed
 
 ## Features (Week 1)
