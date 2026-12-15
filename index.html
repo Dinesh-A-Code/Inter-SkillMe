@@ -21,8 +21,9 @@
             <div class="search-row">
               <input class="search-input" id="city-input" name="city" type="text" placeholder="e.g. Pune" autocomplete="off">
               <button class="search-button" type="submit">Search</button>
+              <button class="location-button" id="location-button" type="button" aria-label="Use my location" title="Use my location">📍</button>
             </div>
-            <p class="search-message" id="search-message" role="alert" hidden></p>
+            <p class="search-message" id="search-message" aria-live="polite" hidden></p>
           </form>
 
           <button class="unit-toggle" id="unit-toggle" type="button">
@@ -51,7 +52,7 @@
               <svg class="forecast-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path class="forecast-path" id="forecast-path" d=""></path>
               </svg>
-              <span class="forecast-dot" id="forecast-dot"></span>
+              <span class="forecast-dot" id="forecast-dot" hidden></span>
             </div>
             <!-- Cards are created by renderForecast() in script.js -->
             <ul class="forecast-list" id="forecast-list"></ul>

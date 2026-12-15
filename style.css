@@ -133,7 +133,7 @@ input {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  width: min(100%, 340px);
+  width: min(100%, 390px);
 }
 
 .search-label {
@@ -179,11 +179,40 @@ input {
   backdrop-filter: blur(14px);
 }
 
-.search-button:hover {
+.location-button {
+  flex: none;
+  width: 2.75rem;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 999px;
+  background: var(--color-glass);
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+.location-button[hidden] {
+  display: none;
+}
+
+.search-button:hover,
+.location-button:hover {
   background: rgba(255, 255, 255, 0.26);
 }
 
+/* Disabled while a request is running */
+.search-button:disabled,
+.location-button:disabled,
+.recent-card:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.search-button:disabled:hover,
+.location-button:disabled:hover {
+  background: var(--color-glass-strong);
+}
+
 .search-button:focus-visible,
+.location-button:focus-visible,
 .unit-toggle:focus-visible,
 .recent-card:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -198,6 +227,11 @@ input {
   padding-left: var(--space-sm);
   color: var(--color-error);
   font-size: 0.85rem;
+}
+
+/* Loading and other neutral messages */
+.search-message.is-info {
+  color: var(--color-muted);
 }
 
 .search-message[hidden] {
@@ -226,6 +260,17 @@ input {
 .unit-option.is-active {
   background: var(--color-text);
   color: #14171d;
+}
+
+/* While loading, the old data fades a little so it's clear new data is coming */
+.hero,
+.forecast {
+  transition: opacity 0.25s ease;
+}
+
+.stage.is-loading .hero,
+.stage.is-loading .forecast {
+  opacity: 0.5;
 }
 
 /* Hero: current weather + recent searches */
@@ -310,6 +355,15 @@ input {
   gap: var(--space-sm);
 }
 
+/* Placeholder text before the first city has loaded */
+.current-status {
+  max-width: 28ch;
+  color: var(--color-muted);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.2;
+}
+
 .detail {
   display: flex;
   flex-direction: column;
@@ -368,7 +422,16 @@ input {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.recent-card:hover {
+.recent-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px dashed var(--color-glass-border);
+  border-radius: var(--radius);
+  color: var(--color-faint);
+  font-size: 0.9rem;
+}
+
+.recent-card:not(:disabled):hover {
   background: var(--color-glass-strong);
   transform: translateY(-2px);
 }
@@ -505,6 +568,10 @@ input {
     min-height: 0;
     padding: var(--space-md);
     border-radius: 22px;
+  }
+
+  .topbar-actions {
+    width: 100%;
   }
 
   .search-form {
