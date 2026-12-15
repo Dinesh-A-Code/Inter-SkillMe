@@ -1,7 +1,18 @@
 # WeatherNow: City Weather Dashboard
 
 A weather dashboard built with plain HTML, CSS and JavaScript.
-**Week 2**: the page is now rendered from JavaScript data, with a °C/°F toggle.
+**Week 3**: search any city and see its live current weather and 7-day forecast from the free [Open-Meteo](https://open-meteo.com) API (no API key needed).
+
+## Features (Week 3)
+
+- Live data: city name → coordinates (Open-Meteo geocoding API) → current weather and 7-day forecast (Open-Meteo forecast API), chained with `async`/`await`
+- `getCoordinates(city)` and `getWeather(lat, lon)` check `response.ok` and return JSON; `toWeatherData()` converts the response into the app's own data shape, so the Week 2 render functions still work
+- Open-Meteo `weather_code` numbers mapped to labels and emojis (0 clear sky, 61-65 rain, 95 thunderstorm, …), with a moon for clear nights
+- "Loading weather…" message while fetching; the Search button is disabled so only one request runs at a time
+- "City not found" for made-up cities, and friendly messages for network failures and server errors (the last good weather stays on screen)
+- °C/°F toggle works with live data (temperatures are still stored in Celsius)
+- "Recently searched" now holds the real cities you viewed in this visit; clicking one reloads it without geocoding again
+- Stretch goal: 📍 "Use my location" button with `navigator.geolocation` that skips the geocoding step
 
 ## Features (Week 2)
 
@@ -28,13 +39,13 @@ A weather dashboard built with plain HTML, CSS and JavaScript.
 
 ## Run it
 
-Open `index.html` in any browser. No build step is needed.
+Open `index.html` in any browser. No build step or API key is needed, but you need an internet connection for live weather.
 
 ## Roadmap
 
 1. Static layout with HTML & CSS (done)
-2. Render weather from JavaScript data and add a °C/°F toggle (this week)
-3. Live data from the Open-Meteo API
+2. Render weather from JavaScript data and add a °C/°F toggle (done)
+3. Live data from the Open-Meteo API (this week)
 4. Saved cities, responsive polish and deploy
 
 ## Week 1 checklist
@@ -52,3 +63,12 @@ Open `index.html` in any browser. No build step is needed.
 - [x] The unit toggle converts every temperature on the page
 - [x] An empty search shows a message
 - [x] Stretch goal: background colour follows the current condition
+
+## Week 3 checklist
+
+- [x] Searching a real city shows its actual current temperature and 7 forecast days
+- [x] Searching a made-up city shows a "City not found" message
+- [x] A loading message appears while data is being fetched
+- [x] A network failure shows an error message instead of a blank or broken page
+- [x] The °C/°F toggle still works with live data
+- [x] Stretch goal: "Use my location" button with `navigator.geolocation`
