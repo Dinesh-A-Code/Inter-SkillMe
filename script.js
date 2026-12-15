@@ -319,7 +319,8 @@ function render() {
     renderForecast(weather.daily);
   }
   renderRecent(recentCities);
-  unitToggle.setAttribute("aria-label", `Temperature unit: ${unit === "C" ? "Celsius" : "Fahrenheit"}. Press to switch.`);
+  // The name starts with the visible text "°C °F", so voice-control users can say what they see.
+  unitToggle.setAttribute("aria-label", `°C °F: showing ${unit === "C" ? "Celsius" : "Fahrenheit"}. Press to switch.`);
   unitToggle.querySelectorAll(".unit-option").forEach((option) => {
     option.classList.toggle("is-active", option.dataset.unit === unit);
   });
