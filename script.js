@@ -202,8 +202,47 @@ function renderCurrent(data) {
 }
 
 // Shown in the card before any city has loaded (first visit, or the first request failed).
+// It has the same layout as the real card and forecast, so nothing jumps when the data arrives.
 function renderPlaceholder(text) {
-  currentCard.innerHTML = `<p class="current-status" id="current-city">${escapeHTML(text)}</p>`;
+  currentCard.innerHTML = `
+    <p class="current-place">
+      <span class="current-city" id="current-city">${escapeHTML(text)}</span>
+    </p>
+    <div class="current-main is-placeholder" aria-hidden="true">
+      <p class="current-temp">--°</p>
+      <ul class="current-range">
+        <li class="range-pill"><span class="range-label">H</span> --°</li>
+        <li class="range-pill"><span class="range-label">L</span> --°</li>
+      </ul>
+    </div>
+    <p class="current-condition is-placeholder" aria-hidden="true">--</p>
+    <ul class="current-details is-placeholder" aria-hidden="true">
+      <li class="detail">
+        <span class="detail-label">💨 Wind</span>
+        <span class="detail-value">-- km/h</span>
+      </li>
+      <li class="detail">
+        <span class="detail-label">💧 Humidity</span>
+        <span class="detail-value">--%</span>
+      </li>
+    </ul>
+  `;
+
+  const today = new Date();
+  forecastList.innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const dayName = day.toLocaleDateString("en-IN", { weekday: "short" });
+    return `
+      <li class="forecast-card is-placeholder${i === 0 ? " is-today" : ""}">
+        <p class="forecast-day">${dayName}</p>
+        <span class="forecast-icon" aria-hidden="true">·</span>
+        <p class="forecast-max">--°</p>
+        <p class="forecast-min">--°</p>
+      </li>
+    `;
+  }).join("");
+  forecastPath.setAttribute("d", "");
+  forecastDot.hidden = true;
 }
 
 function renderRecent(cities) {
