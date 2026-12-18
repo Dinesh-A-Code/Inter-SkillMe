@@ -3,7 +3,7 @@
 A weather dashboard built with plain HTML, CSS and JavaScript.
 Search any city and see its live current weather and 7-day forecast from the free [Open-Meteo](https://open-meteo.com) API (no API key needed). Save your favourite cities, and the app opens where you left off.
 
-**Live demo: https://dinesh-a-code.github.io/Inter-SkillMe/**
+**Live demo: https://adinesh.me/Inter-SkillMe/**
 
 ![WeatherNow on desktop](screenshots/desktop.png)
 
@@ -55,7 +55,7 @@ Search any city and see its live current weather and 7-day forecast from the fre
 
 ## Run it
 
-Open the [live demo](https://dinesh-a-code.github.io/Inter-SkillMe/), or open `index.html` in any browser. No build step or API key is needed, but you need an internet connection for live weather.
+Open the [live demo](https://adinesh.me/Inter-SkillMe/), or open `index.html` in any browser. No build step or API key is needed, but you need an internet connection for live weather.
 
 ## Deploy
 
@@ -99,5 +99,5 @@ The site is hosted on GitHub Pages from the `main` branch (repository **Settings
 - [x] Clicking a saved city loads its weather without typing
 - [x] The same city cannot be saved twice
 - [x] The app is usable on a phone-sized screen with no horizontal scrolling
-- [ ] The live URL works and is linked in the README
+- [x] The live URL works and is linked in the README
 - [x] Stretch goal: hourly temperature view for today as a CSS bar chart
