@@ -23,6 +23,7 @@
 }
 
 html {
+  background: #13161c; /* fallback behind the fixed gradients, e.g. when a phone overscrolls */
   font-size: clamp(15px, min(1.05vw, 1.85vh), 21px); /* everything is in rem, so the UI grows with the screen but still fits its height */
 }
 
@@ -201,7 +202,8 @@ input {
 /* Disabled while a request is running */
 .search-button:disabled,
 .location-button:disabled,
-.recent-card:disabled {
+.recent-card:disabled,
+.chip-load:disabled {
   opacity: 0.55;
   cursor: progress;
 }
@@ -214,7 +216,12 @@ input {
 .search-button:focus-visible,
 .location-button:focus-visible,
 .unit-toggle:focus-visible,
-.recent-card:focus-visible {
+.recent-card:focus-visible,
+.save-button:focus-visible,
+.chip-load:focus-visible,
+.chip-remove:focus-visible,
+.view-option:focus-visible,
+.side-title:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -303,6 +310,28 @@ input {
   font-weight: 500;
 }
 
+/* "Save city" toggle next to the city name */
+.save-button {
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 999px;
+  background: var(--color-glass);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.save-button:hover {
+  background: var(--color-glass-strong);
+  color: var(--color-text);
+}
+
+.save-button.is-saved {
+  border-color: rgba(255, 184, 119, 0.55);
+  color: var(--color-accent);
+}
+
 .current-main {
   display: flex;
   align-items: center;
@@ -382,19 +411,97 @@ input {
   font-weight: 500;
 }
 
-/* Recently searched */
-.recent {
+/* Side column: saved cities + recently searched */
+.side {
   display: flex;
   flex: 0 1 25rem;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.saved,
+.recent {
+  display: flex;
   flex-direction: column;
   gap: var(--space-sm);
 }
 
-.recent-title {
+.side-title {
   color: var(--color-muted);
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.04em;
+}
+
+.side-title:focus {
+  outline: none; /* focused from JS after the last chip is removed; the ring shows for keyboard users only */
+}
+
+/* Saved city chips: real buttons, so they work with Tab and Enter */
+.saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 999px;
+  background: var(--color-glass);
+  backdrop-filter: blur(14px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  background: var(--color-glass-strong);
+}
+
+.chip.is-current {
+  border-color: rgba(255, 184, 119, 0.55);
+}
+
+.chip-load {
+  overflow: hidden;
+  padding: 0.35rem 0.25rem 0.35rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip-remove {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chip-remove:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-text);
+}
+
+.saved-empty {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px dashed var(--color-glass-border);
+  border-radius: 999px;
+  color: var(--color-faint);
+  font-size: 0.85rem;
 }
 
 .recent-list {
@@ -456,12 +563,59 @@ input {
 }
 
 /* Forecast: day columns riding on a smooth temperature curve */
-.section-title {
+.forecast-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
   margin-bottom: var(--space-xs);
+}
+
+.section-title {
   color: var(--color-muted);
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.04em;
+}
+
+/* 7 days / Hourly switch */
+.view-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 999px;
+  background: var(--color-glass);
+}
+
+.view-option {
+  padding: 0.2rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.view-option[aria-pressed="true"] {
+  background: var(--color-text);
+  color: #14171d;
+}
+
+/* Both panels sit in the same grid cell; the hidden one keeps its space */
+.forecast-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the wide hourly chart scroll instead of widening the page */
+}
+
+.forecast-panels > * {
+  grid-area: 1 / 1;
+}
+
+.forecast-scroll.is-inactive {
+  visibility: hidden; /* also removes it from the tab order and screen readers */
 }
 
 .forecast-scroll {
@@ -555,6 +709,82 @@ input {
   font-weight: 500;
 }
 
+/* Stretch goal: hourly temperatures for today as a CSS bar chart */
+.hourly-scroll {
+  display: flex;
+}
+
+.hourly-list {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 640px;
+}
+
+.hour {
+  position: relative; /* keeps its visually-hidden label inside the scroll area */
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--color-faint);
+}
+
+.hour-temp {
+  font-size: 0.75rem;
+}
+
+.hour-bar-wrap {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+.hour-bar {
+  width: 60%;
+  max-width: 1.1rem;
+  height: 30%; /* placeholder height; real bars get theirs from script.js */
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.45));
+}
+
+.hour.is-placeholder .hour-bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hour-label {
+  height: 1.2rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.hour.is-now {
+  color: var(--color-text);
+}
+
+.hour.is-now .hour-temp {
+  font-weight: 500;
+}
+
+.hour.is-now .hour-bar {
+  background: linear-gradient(to top, rgba(255, 184, 119, 0.35), var(--color-accent));
+  box-shadow: 0 0 18px rgba(255, 190, 120, 0.55);
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Small screens */
 @media (max-width: 600px) {
   .app {
@@ -574,5 +804,47 @@ input {
   .search-form {
     width: 100%;
     margin-bottom: 1.4rem; /* room for the floating message above the toggle */
+  }
+
+  .current-card,
+  .side {
+    flex-basis: 100%;
+  }
+
+  .detail {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* All 7 days fit on a 375px phone; narrower screens can still scroll sideways */
+  .forecast-track {
+    min-width: 19rem;
+  }
+
+  .forecast-day,
+  .forecast-min {
+    font-size: 0.9rem;
+  }
+
+  .forecast-icon {
+    font-size: 1.4rem;
+  }
+
+  .forecast-max {
+    margin-top: calc(var(--curve-height) - 0.5rem); /* smaller text needs more room below the curve's lowest point */
+    font-size: 1.2rem;
+  }
+}
+
+/* Respect the "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .recent-card:not(:disabled):hover {
+    transform: none;
   }
 }

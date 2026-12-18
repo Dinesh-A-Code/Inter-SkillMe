@@ -39,30 +39,57 @@
         <!-- Filled by renderCurrent() in script.js -->
         <section class="current-card" id="current-card" aria-labelledby="current-city"></section>
 
-        <aside class="recent" aria-labelledby="recent-title">
-          <h2 class="recent-title" id="recent-title">Recently searched</h2>
-          <!-- Filled by renderRecent() in script.js -->
-          <ul class="recent-list" id="recent-list"></ul>
+        <aside class="side">
+          <section class="saved" aria-labelledby="saved-title">
+            <h2 class="side-title" id="saved-title" tabindex="-1">Saved cities</h2>
+            <!-- Filled by renderSaved() in script.js -->
+            <ul class="saved-list" id="saved-list"></ul>
+          </section>
+
+          <section class="recent" aria-labelledby="recent-title">
+            <h2 class="side-title" id="recent-title">Recently searched</h2>
+            <!-- Filled by renderRecent() in script.js -->
+            <ul class="recent-list" id="recent-list"></ul>
+          </section>
         </aside>
       </div>
 
       <section class="forecast" aria-labelledby="forecast-title">
-        <h2 class="section-title" id="forecast-title">7-Day Forecast</h2>
-        <div class="forecast-scroll">
-          <div class="forecast-track">
-            <div class="forecast-curve-wrap" aria-hidden="true">
-              <svg class="forecast-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path class="forecast-path" id="forecast-path" d=""></path>
-              </svg>
-              <span class="forecast-dot" id="forecast-dot" hidden></span>
+        <div class="forecast-head">
+          <h2 class="section-title" id="forecast-title">7-Day Forecast</h2>
+          <div class="view-switch" role="group" aria-label="Forecast view">
+            <button class="view-option" type="button" data-view="daily" aria-pressed="true">7 days</button>
+            <button class="view-option" type="button" data-view="hourly" aria-pressed="false">Hourly</button>
+          </div>
+        </div>
+
+        <!-- Both panels share one grid cell, so switching views never changes the page height -->
+        <div class="forecast-panels">
+          <div class="forecast-scroll" id="daily-panel">
+            <div class="forecast-track">
+              <div class="forecast-curve-wrap" aria-hidden="true">
+                <svg class="forecast-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path class="forecast-path" id="forecast-path" d=""></path>
+                </svg>
+                <span class="forecast-dot" id="forecast-dot" hidden></span>
+              </div>
+              <!-- Cards are created by renderForecast() in script.js -->
+              <ul class="forecast-list" id="forecast-list"></ul>
             </div>
-            <!-- Cards are created by renderForecast() in script.js -->
-            <ul class="forecast-list" id="forecast-list"></ul>
+          </div>
+
+          <div class="forecast-scroll hourly-scroll is-inactive" id="hourly-panel">
+            <!-- Bars are created by renderHourly() in script.js -->
+            <ul class="hourly-list" id="hourly-list"></ul>
           </div>
         </div>
       </section>
     </div>
   </main>
+
+  <!-- Announces saves and removals to screen readers -->
+  <p class="visually-hidden" id="status" aria-live="polite"></p>
+
   <script src="script.js"></script>
 </body>
 </html>
